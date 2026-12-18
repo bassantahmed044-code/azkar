@@ -1076,6 +1076,7 @@ function renderHonor(){
   }
   fill('dhikr-champs','dhikr-champs-empty',dhikrChamps(),DHIKR_LEVELS,c=>arNum(c.wp)+' نقطة هذا الأسبوع');
   fill('salah-champs','salah-champs-empty',salahChamps(),SALAH_LEVELS,c=>arNum(c.cnt)+' / ٥ فروض اليوم');
+  const cbx=document.getElementById('cert-box'); if(cbx && cbx.style.display!=='none') certAutoPick();
 }
 
 // ---------- شهادة التكريم ----------
@@ -1134,15 +1135,43 @@ function certGroup(kind){
   if(!win.length){ toast('لا يوجد أبطال في هذه الفئة الأسبوع الماضي'); return; }
   genCert(kind,1,win.slice(0,6),false,'شهادة جماعية — '+CATS[kind].label);
 }
+// v6.8: أسماء مكررة لنفس الطفل — اسم واحد نظيف لكل طفل في قائمة الشهادات
+const NAME_FIX={'💞لين':'لين','لين💞':'لين','🦸‍♂️عمر':'عمر','عمر 🦸':'عمر','عبدالرحمن عناد':'عبدالرحمن عماد','تيم الله':'تيم'};
+function certName(n){
+  const s=String(n||'').trim();
+  if(s==='لين وعمر') return '';
+  return NAME_FIX[s]||s;
+}
 function certPick(kind,lvl){
-  const win=lastWeekRank(kind).filter(r=>r.rank===lvl).map(r=>r.name);
+  const win=lastWeekRank(kind).filter(r=>r.rank===lvl).map(r=>certName(r.name)).filter(Boolean);
   CERT_SEL={kind:kind,lvl:lvl,names:{}};
   win.forEach(n=>{ CERT_SEL.names[n]=true; });
-  const all=[].concat(win,lastWeekRank(kind).map(r=>r.name),LB.map(r=>r.name),SB.map(r=>r.name),[S.name]).filter(Boolean);
+  certRenderNames([...new Set(win)],false);
+}
+// v6.8: أبطال الأسبوع بالترتيب — من نتائج التكريم، ولو فاضية في الذكر بناخدهم من لوحة نقاط الأسبوع
+function certWeekChampions(kind){
+  const w=lastWeekRank(kind).map(r=>({name:certName(r.name),rank:r.rank})).filter(r=>r.name);
+  if(w.length) return w;
+  if(kind==='dhikr') return LB.filter(r=>(r.weekPoints||0)>0).sort((a,b)=>b.weekPoints-a.weekPoints).map((r,i)=>({name:certName(r.name),rank:i+1})).filter(r=>r.name);
+  return [];
+}
+// v6.8: أول ما شاشة الشهادات تفتح، أبطال الأسبوع بيتحددوا لوحدهم بالترتيب
+function certAutoPick(){
+  if(CERT_SEL && CERT_SEL.names && Object.keys(CERT_SEL.names).length) return;
+  const kind=CAT_ORDER.filter(k=>certWeekChampions(k).length)[0];
+  if(!kind) return;
+  const seen={}; const list=certWeekChampions(kind).sort((a,b)=>a.rank-b.rank).filter(r=>{ if(seen[r.name])return false; seen[r.name]=1; return true; }).slice(0,6);
+  CERT_SEL={kind:kind,lvl:1,names:{},title:'شهادة جماعية — '+CATS[kind].label};
+  list.forEach(r=>{ CERT_SEL.names[r.name]=true; });
+  certRenderNames(list.map(r=>r.name),true);
+}
+function certRenderNames(win,auto){
+  const kind=CERT_SEL.kind, lvl=CERT_SEL.lvl;
+  const all=[].concat(win,lastWeekRank(kind).map(r=>r.name),LB.map(r=>r.name),SB.map(r=>r.name),[S.name]).map(certName).filter(Boolean);
   const uniq=[...new Set(all)];
   const box=document.getElementById('cert-names');
   box.style.display='flex';
-  box.innerHTML='<div style="width:100%;color:#fff;font-weight:800;font-size:12px;text-align:center">'+CATS[kind].label+' — '+CATS[kind].titles[lvl-1]+'<br>'+(win.length?'الأسماء المحددة هي أبطال الأسبوع الماضي في هذا المستوى. اضغطي على أي اسم لتحديده أو إلغائه:':'لا يوجد أبطال في هذا المستوى الأسبوع الماضي. اختاري الأسماء يدويًا:')+'</div>'
+  box.innerHTML='<div style="width:100%;color:#fff;font-weight:800;font-size:12px;text-align:center">'+(auto?CERT_SEL.title:CATS[kind].label+' — '+CATS[kind].titles[lvl-1])+'<br>'+(win.length?(auto?'الأسماء محددة تلقائيًا: أبطال الأسبوع بالترتيب. اضغطي على أي اسم لتحديده أو إلغائه، أو غيّري الفئة من فوق.':'الأسماء المحددة هي أبطال الأسبوع الماضي في هذا المستوى. اضغطي على أي اسم لتحديده أو إلغائه:'):'لا يوجد أبطال في هذا المستوى الأسبوع الماضي. اختاري الأسماء يدويًا:')+'</div>'
     +uniq.map(n=>'<button class="cert-btn cert-nm" data-n="'+esc(n)+'" style="background:'+(CERT_SEL.names[n]?'#ffe9a8':'#fff')+'" onclick="certToggle(this)">'+esc(n)+'</button>').join('')
     +'<button class="cert-btn" style="background:#e6d4f5" onclick="certCustom()">اسم آخر…</button>'
     +'<button class="cert-btn" style="background:#ffd700;font-size:14px" onclick="certGo()">🖨️ توليد الشهادة</button>';
@@ -1166,7 +1195,7 @@ function certPickRefresh(){
 function certGo(){
   const names=Object.keys(CERT_SEL.names);
   if(!names.length){ toast('اختاري بطلًا واحدًا على الأقل'); return; }
-  genCert(CERT_SEL.kind,CERT_SEL.lvl,names);
+  genCert(CERT_SEL.kind,CERT_SEL.lvl,names,false,CERT_SEL.title);
 }
 async function genCert(kind,lvl,names,skipDl,customTitle){
   // v6.7: الشهادات بكود المعلمة بس — مفيش توليد من غير تشييك السيرفر
@@ -1280,7 +1309,7 @@ function txt(x,t,cx,cy,font,color){
 
 // ---------- المعلمة ----------
 let TKEY='';
-function showCertBox(){ const cb=document.getElementById('cert-box'); if(cb) cb.style.display=''; }
+function showCertBox(){ const cb=document.getElementById('cert-box'); if(cb) cb.style.display=''; certAutoPick(); }
 async function openTeacher(){
   if(DEMO){ showCertBox(); showTab('tab-teacher'); loadTeacher(); return; }
   const c=(prompt('كود المعلمة:')||'').trim();
