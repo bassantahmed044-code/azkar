@@ -433,8 +433,21 @@ img.em{width:1.15em;height:1.15em;vertical-align:-0.18em}
     </div>
     <div class="honor-sec" style="margin:16px 0 0">
       <div class="honor-head"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAe1BMVEVHcEz0kAz0kAz0kAz0kAz/2YP0kAz/2YP/2YP/2YP0kAz/rDP0kAz/2YP0kAz/2YP/2YP0kAz0kAz0kAz0kAz/2YP0kAz0kAz0kAxmIRPswnVwLRqzfUv1znyfZj2pckR5OCHGlFmMTy+DRCiWWzbit270kAz/rDP/2YPx1YrcAAAAGXRSTlMAgHAgz1CfEL/vQIBgr1Aw39+/76+PjxAwIE/e2gAAAZZJREFUeNrt0ttygjAQgGFOUkWkQqgxIp675v2fsMowrlhgF5LpTf2vnMnwSZZ1nvIdSyWRJSgPLb0QQGLDWQsAsTZ3ZAq3AmkMZVCVmTou1HmGFxNQJ/ou55Or5sGj2OkuisgVQijs+z+PNWp63GlqB3IBXD6U960+sfzza6N59+oTy399qf19BFSJxAyKiQXhXi0EYG2IfqptowNoFPjjoEjASyIaA7nQkjcYkiG0Fsphw5YBdBRI8vMTDkoURDoo0VdDh5boYedAlPMgD8g8DiQFDQnJgEJg5NKQFBxI0FACrBISWvEgl4QyHpT9ZyjkQSsS8nhQTEI+D/JJyAl4I6KhmANF/dDnQg9o8dEJTfWgpp2QHtgbqitPSp1Kc+i7ULeKjTF0VlVnU2ir6rZmUFmouqI0go7q0dEIuiB0MYIKhIoR0F6pva5ST+EZF9o+vtKmCeEZDeHT9xUsmxCesaCdqtr9vhqesaCDqjq0QHhGQ/hwG4S/EZos9WujoInWdqClLUi/ob8Y9szW5/+ys5Czu/MDxDTHg1HQlmUAAAAASUVORK5CYII=" style="width:20px;height:20px"><span class="hh-t">أبطال الصلاة</span></div>
+      <div class="b-sub" style="margin:2px 0 8px">النهارده: كل اللي كمّلوا الفروض الخمسة ٥/٥</div>
       <div class="champs-row" id="salah-champs"></div>
       <div id="salah-champs-empty" class="honor-empty" style="display:none">لا يوجد أبطال بعد اليوم… من يكمل فروضه الخمسة؟</div>
+    </div>
+    <div class="honor-sec" style="margin:16px 0 0">
+      <div class="honor-head"><span class="hh-t">🕌 أبطال الصلاة — الأسبوع</span></div>
+      <div class="b-sub" style="margin:2px 0 8px">ترتيب بالأيام الكاملة (الخمسة فروض في يوم واحد)</div>
+      <div class="champs-row" id="salah-week-champs"></div>
+      <div id="salah-week-champs-empty" class="honor-empty" style="display:none">لسه مفيش أيام صلاة كاملة هذا الأسبوع…</div>
+    </div>
+    <div class="honor-sec" style="margin:16px 0 0">
+      <div class="honor-head"><span class="hh-t">🤲 أبطال الأدعية</span></div>
+      <div class="b-sub" style="margin:2px 0 8px">كل دعاء جديد اتحفظ = نقطة</div>
+      <div class="champs-row" id="duas-champs"></div>
+      <div id="duas-champs-empty" class="honor-empty" style="display:none">لسه مفيش أدعية جديدة هذا الأسبوع…</div>
     </div>
     </div>
   </div>
@@ -759,7 +772,7 @@ e:[
  {id:'masaa',t:'دعاء المساء',n:1,x:'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير'},
  {id:'aoodhu',t:'دعاء الحفظ',n:3,x:'أعوذ بكلمات الله التامات من شر ما خلق'}
 ]};
-let AZB=[], TILB=[], KHB=[], AZKAR_WEEK={}, TILAAWA_WEEK={}, KHAIR_WEEK={};
+let AZB=[], TILB=[], KHB=[], AZKAR_WEEK={}, TILAAWA_WEEK={}, KHAIR_WEEK={}, DUAS_WEEK={}, DUASB=[];
 const SURAHS='الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس'.split('،');
 function azDay(){ if(!S.azkar)S.azkar={}; const k=azDayKey(); if(!S.azkar[k])S.azkar[k]={m:{},e:{}}; return S.azkar[k]; }
 function azCount(grp){ const d=azDay()[grp]; return AZKAR[grp].filter(a=>(d[a.id]||0)>=a.n).length; }
@@ -1006,7 +1019,7 @@ function loadRemote(){
     }
     if(applyEpochAll(data.epoch)){ try{refreshAll();}catch(e){} }
     LB=data.leaderboard||[]; SB=data.salahBoard||[]; SALAH_WEEK=data.salahWeek||{}; AZB=data.azkarBoard||[]; TILB=data.tilaawaBoard||[]; KHB=data.khairBoard||[];
-    AZKAR_WEEK=data.azkarWeek||{}; TILAAWA_WEEK=data.tilaawaWeek||{}; KHAIR_WEEK=data.khairWeek||{}; HONOR=data.honor||null;
+    AZKAR_WEEK=data.azkarWeek||{}; TILAAWA_WEEK=data.tilaawaWeek||{}; KHAIR_WEEK=data.khairWeek||{}; DUAS_WEEK=data.duasWeek||{}; DUASB=data.duasBoard||[]; HONOR=data.honor||null;
     if(data.my&&data.my.points>S.points){ // استرجاع الحديقة من الشيت لو أكبر
       S.points=data.my.points; S.plants=data.my.plants||S.plants; S.streakDays=data.my.streakDays||S.streakDays;
       saveState();
@@ -1042,10 +1055,33 @@ function dhikrChamps(){
     .map(r=>({...r,lvl:DHIKR_LEVELS.findIndex(l=>r.wp>=l.min)}))
     .filter(r=>r.lvl>=0).sort((a,b)=>b.wp-a.wp).slice(0,3);
 }
-function salahChamps(){
-  return SB.map(r=>({name:r.name,gender:r.gender||GENDERS[r.name]||'',cnt:r.count||0}))
-    .map(r=>({...r,lvl:SALAH_LEVELS.findIndex(l=>r.cnt>=l.min)}))
-    .filter(r=>r.lvl>=0).sort((a,b)=>b.cnt-a.cnt).slice(0,3);
+// v8.0: النهارده = كل اللي كمّلوا ٥/٥ (مش تلاتة بس)، والأسبوع = ترتيب بالأيام الكاملة
+const SALAH_WEEK_LEVELS=[
+  {min:5,cls:'lvl-gold',title:'تاج المصلين'},
+  {min:3,cls:'lvl-silver',title:'نجم الصلاة'},
+  {min:1,cls:'lvl-bronze',title:'برعم الصلاة'}];
+const DUAS_LEVELS=[
+  {min:5,cls:'lvl-gold',title:'تاج الأدعية'},
+  {min:3,cls:'lvl-silver',title:'نجم الدعاء'},
+  {min:1,cls:'lvl-bronze',title:'برعم الدعاء'}];
+const SALAH_TODAY_LEVELS=[{cls:'lvl-gold',title:'٥ من ٥'}];
+function salahTodayChamps(){
+  return SB.filter(r=>(r.count||0)>=5)
+    .map(r=>({name:r.name,gender:r.gender||GENDERS[r.name]||'',cnt:r.count||0,lvl:0}));
+}
+function salahWeekChamps(){
+  return Object.keys(SALAH_WEEK)
+    .map(n=>({name:n,gender:(SALAH_WEEK[n].gender||GENDERS[n]||''),days:(SALAH_WEEK[n].fullDays||0)}))
+    .filter(r=>r.days>0)
+    .map(r=>({...r,lvl:SALAH_WEEK_LEVELS.findIndex(l=>r.days>=l.min)}))
+    .filter(r=>r.lvl>=0).sort((a,b)=>b.days-a.days).slice(0,10);
+}
+function duasChamps(){
+  return Object.keys(DUAS_WEEK)
+    .map(n=>({name:n,gender:(DUAS_WEEK[n].gender||GENDERS[n]||''),cnt:(DUAS_WEEK[n].count||0)}))
+    .filter(r=>r.cnt>0)
+    .map(r=>({...r,lvl:DUAS_LEVELS.findIndex(l=>r.cnt>=l.min)}))
+    .filter(r=>r.lvl>=0).sort((a,b)=>b.cnt-a.cnt).slice(0,10);
 }
 function renderHonor(){
   const ptsEl=document.querySelector('#tab-honor .pts'); if(ptsEl) ptsEl.style.display=S.name?'':'none';
@@ -1068,6 +1104,7 @@ function renderHonor(){
     Object.keys(AZKAR_WEEK).forEach(n=>add(n, 20*(AZKAR_WEEK[n].fullDays||0), AZKAR_WEEK[n].gender));
     Object.keys(TILAAWA_WEEK).forEach(n=>add(n, 20*(TILAAWA_WEEK[n].days||0), TILAAWA_WEEK[n].gender));
     Object.keys(KHAIR_WEEK).forEach(n=>add(n, 20*(KHAIR_WEEK[n].days||0), KHAIR_WEEK[n].gender));
+    Object.keys(DUAS_WEEK).forEach(n=>add(n, (DUAS_WEEK[n].count||0), DUAS_WEEK[n].gender));
     return Object.values(map).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
   })();
   const wEl=document.getElementById('week-champs'), wEm=document.getElementById('week-champs-empty');
@@ -1079,7 +1116,9 @@ function renderHonor(){
     }
   }
   fill('dhikr-champs','dhikr-champs-empty',dhikrChamps(),DHIKR_LEVELS,c=>arNum(c.wp)+' نقطة هذا الأسبوع');
-  fill('salah-champs','salah-champs-empty',salahChamps(),SALAH_LEVELS,c=>arNum(c.cnt)+' / ٥ فروض اليوم');
+  fill('salah-champs','salah-champs-empty',salahTodayChamps(),SALAH_TODAY_LEVELS,c=>'كمّل فروضه الخمسة النهارده');
+  fill('salah-week-champs','salah-week-champs-empty',salahWeekChamps(),SALAH_WEEK_LEVELS,c=>arNum(c.days)+' أيام كاملة');
+  fill('duas-champs','duas-champs-empty',duasChamps(),DUAS_LEVELS,c=>arNum(c.cnt)+' دعاء جديد');
   const cbx=document.getElementById('cert-box'); if(cbx && cbx.style.display!=='none') certAutoPick();
 }
 
@@ -1095,19 +1134,22 @@ const CATS={
  khair:{icon:'💛',label:'أبطال الخير',unit:'يوم',titles:['تاج الخير','نجم الخير','برعم الخير'],verse:'﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾'},
  all:{icon:'🏆',label:'أبطال الأسبوع',unit:'نقطة',titles:['بطل الأسبوع','نجم الأسبوع','برعم الأسبوع'],verse:'﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾'}
 };
-const CAT_ORDER=['dhikr','azkar','wird','salah','khair','all'];
+CATS.duas={icon:'🤲',label:'أبطال الأدعية',unit:'دعاء',titles:['تاج الأدعية','نجم الدعاء','برعم الدعاء'],verse:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾'};
+const CAT_ORDER=['dhikr','azkar','wird','salah','khair','duas','all'];
 // نتائج الأسبوع الماضي (جمعة إلى خميس) لفئة: أعلى ٣ مستويات، والمتعادلون في نفس المستوى
 function lastWeekRank(kind){
   const H=HONOR; if(!H) return [];
   const sc={};
   const add=(n,v)=>{ if(n&&v>0) sc[n]=(sc[n]||0)+v; };
-  const D=H.dhikr||{}, S_=H.salah||{}, A=H.azkar||{}, T=H.tilaawa||{}, K=H.khair||{};
+  const D=H.dhikr||{}, S_=H.salah||{}, A=H.azkar||{}, T=H.tilaawa||{}, K=H.khair||{}, DU=H.duas||{};
   if(kind==='dhikr') Object.keys(D).forEach(n=>add(n,D[n]));
   else if(kind==='salah') Object.keys(S_).forEach(n=>add(n,S_[n].fullDays||0));
   else if(kind==='azkar') Object.keys(A).forEach(n=>add(n,A[n].fullDays||0));
   else if(kind==='wird') Object.keys(T).forEach(n=>add(n,T[n].days||0));
   else if(kind==='khair') Object.keys(K).forEach(n=>add(n,K[n].days||0));
+  else if(kind==='duas') Object.keys(DU).forEach(n=>add(n,(DU[n].count||0)));
   else { Object.keys(D).forEach(n=>add(n,D[n])); Object.keys(S_).forEach(n=>add(n,20*(S_[n].fullDays||0))); Object.keys(A).forEach(n=>add(n,20*(A[n].fullDays||0))); Object.keys(T).forEach(n=>add(n,20*(T[n].days||0))); Object.keys(K).forEach(n=>add(n,20*(K[n].days||0))); }
+  if(kind==='all') Object.keys(DU).forEach(n=>add(n,(DU[n].count||0)));
   const arr=Object.keys(sc).map(n=>({name:n,score:sc[n]})).sort((a,b)=>b.score-a.score);
   const distinct=[...new Set(arr.map(r=>r.score))];
   return arr.map(r=>({...r,rank:distinct.indexOf(r.score)+1})).filter(r=>r.rank<=3).slice(0,6);
@@ -1160,9 +1202,9 @@ function certWeekChampions(kind){
   return [];
 }
 // v6.8: أول ما شاشة الشهادات تفتح، أبطال الأسبوع بيتحددوا لوحدهم بالترتيب
-function certAutoPick(){
-  if(CERT_SEL && CERT_SEL.names && Object.keys(CERT_SEL.names).length) return;
-  const kind=CAT_ORDER.filter(k=>certWeekChampions(k).length)[0];
+function certAutoPick(force){
+  if(!force && CERT_SEL && CERT_SEL.names && Object.keys(CERT_SEL.names).length) return;
+  const kind=['all'].concat(CAT_ORDER).filter(k=>certWeekChampions(k).length)[0];
   if(!kind) return;
   const seen={}; const list=certWeekChampions(kind).sort((a,b)=>a.rank-b.rank).filter(r=>{ if(seen[r.name])return false; seen[r.name]=1; return true; }).slice(0,6);
   CERT_SEL={kind:kind,lvl:1,names:{},title:'شهادة جماعية — '+CATS[kind].label};
@@ -1313,7 +1355,7 @@ function txt(x,t,cx,cy,font,color){
 
 // ---------- المعلمة ----------
 let TKEY='';
-function showCertBox(){ const cb=document.getElementById('cert-box'); if(cb) cb.style.display=''; certAutoPick(); }
+function showCertBox(){ const cb=document.getElementById('cert-box'); if(cb) cb.style.display=''; certAutoPick(true); }
 async function openTeacher(){
   if(DEMO){ showCertBox(); showTab('tab-teacher'); loadTeacher(); return; }
   const c=(prompt('كود المعلمة:')||'').trim();
@@ -1341,12 +1383,20 @@ function loadTeacher(){
     if(!list.length){ T.innerHTML='<div class="empty-note">لا توجد بيانات بعد…</div>'; return; }
     T.innerHTML='';
     list.sort((a,b)=>b.points-a.points).forEach(r=>{
-      T.innerHTML+='<div class="trow"><span>'+esc(r.name)+'</span><span class="tstats">'+arNum(r.points)+' نقطة · '+arNum(r.plantsCount)+' نباتات<br>مواظبة '+arNum(r.streakDays)+' أيام · ذكر اليوم '+arNum(r.todayCount)+' · الصلاة '+arNum(r.salahToday)+'/٥</span></div>';
+      T.innerHTML+='<div class="trow"><span>'+esc(r.name)+'</span><span class="tstats">'+arNum(r.points)+' نقطة · '+arNum(r.plantsCount)+' نباتات<br>مواظبة '+arNum(r.streakDays)+' أيام · ذكر اليوم '+arNum(r.todayCount)+' · الصلاة '+arNum(r.salahToday)+'/٥<br><button class="cert-btn" style="background:'+(r.gender==='boy'?'#ffe9a8':'#fff')+'" onclick="setHeroGender(\''+esc(r.name)+'\',\'boy\',this)">ولد</button><button class="cert-btn" style="background:'+(r.gender==='girl'?'#ffe9a8':'#fff')+'" onclick="setHeroGender(\''+esc(r.name)+'\',\'girl\',this)">بنت</button></span></div>';
     });
   }).catch(()=>{ T.innerHTML='<div class="empty-note">تعذر الاتصال بالشيت…</div>'; });
 }
 
 // ---------- وضع العرض التجريبي ----------
+function setHeroGender(name,gender,btn){
+  if(!TKEY){ toast('بكود المعلمة بس'); return; }
+  GENDERS[name]=gender;
+  fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,key:TKEY,hero:{name:name,gender:gender}})})
+    .then(()=>{ if(btn&&btn.parentNode){ btn.parentNode.querySelectorAll('.cert-btn').forEach(b=>b.style.background='#fff'); btn.style.background='#ffe9a8'; } toast('اتسجل ✓'); })
+    .catch(()=>toast('مش عارف يحفظ، جرّبي تاني'));
+}
+
 function seedDemo(){
   HONOR={lastStart:'2026-11-27',lastEnd:'2026-12-3',curStart:'2026-12-4',dhikr:{'آدم':340,'حلا':260,'يوسف':120,'مريم':90},salah:{'حلا':{fullDays:7},'يوسف':{fullDays:6},'آدم':{fullDays:4}},azkar:{'حلا':{fullDays:6},'يوسف':{fullDays:5},'آدم':{fullDays:5},'مريم':{fullDays:3}},tilaawa:{'مريم':{days:7},'حلا':{days:6},'آدم':{days:3}},khair:{'يوسف':{days:7},'حلا':{days:7},'مريم':{days:4}}};
   if(!S.name){ S.name='آدم'; }
@@ -1395,7 +1445,11 @@ function renderDuasOld(){
   box.insertAdjacentHTML('afterbegin','<div class="palace" style="margin-top:4px"><div class="p-title">⭐ حفظت '+arNum(got)+' من '+arNum(tot)+' دعاء</div><div class="p-bar"><i style="width:'+Math.round(100*got/Math.max(tot,1))+'%"></i></div></div>');
 }
 const DUA_BY_ID={}; DUAS.forEach(g=>g[1].forEach(d=>DUA_BY_ID[d.id]=d.a));
-function duaLearn(id){ stopAudio(); const L=duasLearned(); L[id]=!L[id]; if(L[id]){ sndGrow(); toast('ما شاء الله! حفظت دعاء جديد ⭐'); } saveState(); renderDuas(); }
+function duaLearn(id){ stopAudio(); const L=duasLearned(); L[id]=!L[id]; if(L[id]){ sndGrow(); toast('ما شاء الله! حفظت دعاء جديد ⭐'); duaSend(id); } saveState(); renderDuas(); }
+function duaSend(id){
+  if(DEMO||!S.name) return;
+  try{ fetch(GOOGLE_SCRIPT_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:S.name,dua:{date:prayerDayKey(),idx:String(id)}})}).catch(()=>{}); }catch(e){}
+}
 function updatePalace(){
   const n=Math.min(14,Math.ceil(14*Math.min(tilDay().times,10)/10));
   const pt=document.getElementById('palaceTop'); if(pt) pt.style.clipPath='inset('+(100-100*n/14)+'% 0 0 0)';
